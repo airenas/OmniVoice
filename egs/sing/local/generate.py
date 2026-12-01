@@ -88,7 +88,7 @@ def main(argv):
             logging.info(f"Generating audio for line {i}: {id}, {text}")
             wav = tts(model, text, language=lang, num_step=num_step, guidance=guidance)
 
-            filename = os.path.join(out_dir, f"output_{i}.wav")
+            filename = os.path.join(out_dir, f"{id}.wav")
             sf.write(filename, wav, model.sampling_rate)
 
 
