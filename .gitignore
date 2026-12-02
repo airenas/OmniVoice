@@ -29,3 +29,4 @@ examples/exp*
 *.wav
 *.jsonl
 egs/sing/corpus/**
+.idea/*
