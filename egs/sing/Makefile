@@ -41,8 +41,9 @@ $(corpus_dir)/.dwn.done: | $(work_dir)
 	mcli cp $(corpus_bucket) $(corpus_dir)/dwn/ -r
 	touch $@
 ############################################
+mlf_encoding?=ISO-8859-13
 $(corpus_dir)/extracted/utf8.mlf: $(corpus_dir)/.dwn.done | $(corpus_dir)/extracted
-	iconv -f ISO-8859-13 -t UTF-8 $(corpus_dir)/dwn/metadata.mlf > $@
+	iconv -f $(mlf_encoding) -t UTF-8 $(corpus_dir)/dwn/metadata.mlf > $@
 ############################################
 $(corpus_dir)/extracted/fixed.mlf: $(corpus_dir)/extracted/utf8.mlf | $(corpus_dir)/lab
 	pv $^ | $(python_cmd) ./local/exclude_files.py --exclude "$(exclude_files)" \
