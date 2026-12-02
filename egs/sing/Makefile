@@ -108,6 +108,16 @@ $(corpus_dir)/final/wavs/.done: $(corpus_dir)/wav/.done $(corpus_dir)/extracted/
 test/corpus/len: $(corpus_dir)/final/wavs/.done
 	ls -1 $(corpus_dir)/final/wavs/*.wav | xargs -n1 soxi -D | $(python_local_cmd) -c "import sys; print(f'{sum(float(x) for x in sys.stdin)/3600:.3f}h')"
 ############################################
+## sil n \"a , n \"a , sp i: s' i s' p' r' \"e: n.' d' E: sil
+# type ?= ph 
+## sil n\"a, n\"a, sp i:sispr\"e:ndE: sil
+# type ?= ph1
+## n\"a, n\"a, i:sispr\"e:ndE:
+# type ?= ph1-nosil
+## Nà, nà, įsispréndė
+# type ?= wa
+## Na, na, įsisprendė
+# type ?= gr
 type ?= gr
 $(corpus_dir)/.prepare.done: $(corpus_dir)/final/metadata.csv $(corpus_dir)/final/wavs/.done
 	touch $@

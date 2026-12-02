@@ -7,6 +7,13 @@ import sys
 from tqdm import tqdm
 
 
+def drop_sil(phonemes1: str) -> str:
+    """Drop sil and sp from phonemes1 string"""
+    phones = phonemes1.split()
+    phones = [p for p in phones if p != "sil" and p != "sp"]
+    return " ".join(phones)
+
+
 def main(argv):
     parser = argparse.ArgumentParser(
         description="Convert pipe-delimited metadata to an OmniVoice JSONL manifest",
@@ -67,13 +74,15 @@ def main(argv):
                 if args.type == "ph":
                     record["text"] = phonemes
                 elif args.type == "ph1":
-                    record["text"] = phonemes1    
+                    record["text"] = phonemes1
+                elif args.type == "ph1-nosil":
+                    record["text"] = drop_sil(phonemes1)
                 elif args.type == "gr":
                     record["text"] = original_text
                 elif args.type == "wa":
                     record["text"] = wa
                 else:
-                    raise ValueError(f"unknown type {args.type}")        
+                    raise ValueError(f"unknown type {args.type}")
 
                 if args.language_id is not None:
                     record["language_id"] = args.language_id
@@ -90,4 +99,3 @@ if __name__ == "__main__":
     logging.info(f"Starting")
     main(sys.argv[1:])
     logging.info(f"Done")
-
